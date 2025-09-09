@@ -8,6 +8,15 @@ export default defineNuxtConfig({
     plugins: [
       tailwindcss(),
     ],
+    server: {
+      // allow Netlify preview + local dev
+      allowedHosts: [
+        'localhost',
+        '127.0.0.1',
+        'devserver-preview--movintagewatches.netlify.app', // your exact preview host
+        '.netlify.app' // wildcard for any Netlify preview domains
+      ]
+    }
   },
   experimental: { appManifest: false },
   modules: ["nuxt-icon", "@nuxt/image"],
